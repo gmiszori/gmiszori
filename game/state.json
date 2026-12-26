@@ -34,6 +34,11 @@
       "x": "H4",
       "o": "F3",
       "by": "ggosztolya"
+    },
+    {
+      "x": "G8",
+      "o": "E2",
+      "by": "gmiszori"
     }
   ],
   "result": null,
@@ -74,6 +79,10 @@
     {
       "issue": 8,
       "reply": "You played H4 and Amőbot answered with F3."
+    },
+    {
+      "issue": 9,
+      "reply": "You played G8 and Amőbot answered with E2."
     }
   ]
 }
