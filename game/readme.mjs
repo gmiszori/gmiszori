@@ -1,7 +1,10 @@
 import { LETTERS, SIZE, cellName } from "./bot.mjs";
 import { PREFIX, boardOf } from "./game.mjs";
 
-const IMAGES = "assets/board";
+/** Image sizes in pixels: squares are w × h, row numbers side × h, column letters w × top. */
+export const LARGE = { w: 23, h: 23, side: 18, top: 21 };
+// 21 px is a line of text; lower rows would leave gaps between them.
+export const SMALL = { w: 18, h: 21, side: 13, top: 21 };
 
 /** Replaces the two marked parts of the README; everything else is left as it is. */
 export function updateReadme(readme, state, repo) {
@@ -20,34 +23,38 @@ function replacePart(readme, name, content) {
 const issueUrl = (repo, command) =>
   `https://github.com/${repo}/issues/new?template=amoba.md&amp;title=${encodeURIComponent(`${PREFIX} ${command}`)}`;
 
+// The full address: GitHub sends relative ones through a slow redirect.
+const images = (repo) => `https://raw.githubusercontent.com/${repo}/main/assets/board`;
+
 // Phones get narrower squares. Keep them small: a row that does not fit breaks apart.
-const picture = (file, alt) =>
-  `<picture><source media="(max-width: 480px)" srcset="${IMAGES}/small/${file}.svg">` +
-  `<img align="top" alt="${alt}" src="${IMAGES}/${file}.svg"></picture>`;
+// The sizes keep every square in its place while the images are still loading.
+const picture = (repo, file, alt, width = "w", height = "h") =>
+  `<picture><source media="(max-width: 480px)" width="${SMALL[width]}" height="${SMALL[height]}" srcset="${images(repo)}/small/${file}.svg">` +
+  `<img align="top" alt="${alt}" width="${LARGE[width]}" height="${LARGE[height]}" src="${images(repo)}/${file}.svg"></picture>`;
 
 // On narrow screens this invisible image is as wide as the page. It stretches
 // the frame, which centres the board and keeps text from squeezing in beside it.
-const FILLER =
-  `<picture><source media="(min-width: 1012px)" srcset="${IMAGES}/none.svg">` +
-  `<img alt="" src="${IMAGES}/wide.svg"></picture>`;
+const filler = (repo) =>
+  `<picture><source media="(min-width: 1012px)" srcset="${images(repo)}/none.svg">` +
+  `<img alt="" src="${images(repo)}/wide.svg"></picture>`;
 
 function boardPart(state, repo) {
   const { board, last, line } = boardOf(state);
   // Spaces between the images would show as gaps, so a row is one long line.
-  const rows = [picture("corner", "") + [...LETTERS].map((l) => picture(l, "")).join("")];
+  const rows = [picture(repo, "corner", "", "side", "top") + [...LETTERS].map((l) => picture(repo, l, "", "w", "top")).join("")];
   for (let y = 0; y < SIZE; y++) {
-    let row = picture(String(y + 1), "");
+    let row = picture(repo, y + 1, "", "side");
     for (let x = 0; x < SIZE; x++) {
       const cell = y * SIZE + x;
       const mark = board[cell];
       const look = !mark ? "empty" : mark.toLowerCase() + (line?.includes(cell) ? "-win" : cell === last ? "-last" : "");
       const edge = (x === SIZE - 1 ? "-right" : "") + (y === SIZE - 1 ? "-bottom" : "");
-      const image = picture(look + edge, `${cellName(cell)}${mark ? ` ${mark}` : ""}`);
+      const image = picture(repo, look + edge, `${cellName(cell)}${mark ? ` ${mark}` : ""}`);
       row += mark || state.result ? image : `<a href="${issueUrl(repo, cellName(cell))}">${image}</a>`;
     }
     rows.push(row);
   }
-  return `<table align="right"><tr><td align="center">${FILLER}<wbr>${rows.join("<br>\n")}<wbr>${FILLER}</td></tr></table>`;
+  return `<table align="right"><tr><td align="center">${filler(repo)}<wbr>${rows.join("<br>\n")}<wbr>${filler(repo)}</td></tr></table>`;
 }
 
 function textPart(state, repo) {

@@ -8,6 +8,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 
 import { LETTERS, SIZE } from "./bot.mjs";
+import { LARGE, SMALL } from "./readme.mjs";
 
 const OUT = "assets/board";
 const X = "#3f7ff5";
@@ -15,9 +16,8 @@ const O = "#e5443f";
 const GREY = "#7d8590";
 
 const SETS = [
-  { dir: OUT, w: 23, h: 23, side: 18, top: 21, font: 11 },
-  // 21 px is a line of text; lower rows would leave gaps between them.
-  { dir: `${OUT}/small`, w: 18, h: 21, side: 13, top: 21, font: 10 },
+  { dir: OUT, ...LARGE, font: 11 },
+  { dir: `${OUT}/small`, ...SMALL, font: 10 },
 ];
 
 const svg = (w, h, body = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>\n`;

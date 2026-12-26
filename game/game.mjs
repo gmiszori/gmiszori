@@ -3,7 +3,7 @@ import { CELLS, botMove, cellIndex, cellName, lineThrough } from "./bot.mjs";
 /** Every title the game reacts to starts with this; all other issues are left alone. */
 export const PREFIX = "amőba:";
 
-// How many answered issues to remember, so that a run that failed halfway
+// How many played issues to remember, so that a run that failed halfway
 // can finish replying without playing the same move twice.
 const REMEMBER = 50;
 
@@ -25,8 +25,10 @@ export function boardOf(state) {
 export function playIssue(state, { number, title, login }, random = Math.random) {
   const done = state.answered.find((a) => a.issue === number);
   if (done) return done.reply;
+  const before = state.moves.length;
   const reply = act(state, title.normalize("NFC").slice(PREFIX.length).trim(), login, random);
-  state.answered = [...state.answered, { issue: number, reply }].slice(-REMEMBER);
+  // Rejected moves are not saved, so they don't cause a commit.
+  if (state.moves.length !== before) state.answered = [...state.answered, { issue: number, reply }].slice(-REMEMBER);
   return reply;
 }
 

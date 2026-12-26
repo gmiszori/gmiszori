@@ -49,9 +49,9 @@ test("a move gets an answer", () => {
 test("bad titles and taken squares change nothing", () => {
   const state = fresh();
   play(state, "G7");
-  const before = JSON.stringify(state.moves);
+  const before = JSON.stringify(state);
   for (const t of ["G7", state.moves[0].o, "Z99", "", "$(rm -rf /)", "`id`", "new game", "<script>"]) play(state, t);
-  assert.equal(JSON.stringify(state.moves), before);
+  assert.equal(JSON.stringify(state), before);
 });
 
 test("the same issue is never played twice", () => {
@@ -96,6 +96,10 @@ test("the README keeps the rest and only uses images that exist", () => {
   assert.match(once, /This game: \[@ada-l\]\(https:\/\/github\.com\/ada-l\) G7/);
   const files = new Set(readdirSync("assets/board", { recursive: true }));
   for (const [, f] of once.matchAll(/assets\/board\/([\w/-]+\.svg)/g)) assert.ok(files.has(f), f);
+  // A size that differs from the image would stretch it.
+  for (const [, w, h, f] of once.matchAll(/width="(\d+)" height="(\d+)" (?:src|srcset)="[^"]*(assets[^"]+)"/g)) {
+    assert.ok(readFileSync(f, "utf8").includes(`width="${w}" height="${h}"`), f);
+  }
   assert.throws(() => updateReadme("nothing here", state, "o/r"), /README\.md needs/);
 });
 
