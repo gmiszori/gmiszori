@@ -39,6 +39,11 @@
       "x": "G8",
       "o": "E2",
       "by": "gmiszori"
+    },
+    {
+      "x": "D1",
+      "o": "J5",
+      "by": "gmiszori"
     }
   ],
   "result": null,
@@ -83,6 +88,10 @@
     {
       "issue": 9,
       "reply": "You played G8 and Amőbot answered with E2."
+    },
+    {
+      "issue": 10,
+      "reply": "You played D1 and Amőbot answered with J5."
     }
   ]
 }
