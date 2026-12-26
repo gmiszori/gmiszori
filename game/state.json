@@ -24,6 +24,11 @@
       "x": "E6",
       "o": "I2",
       "by": "gmiszori"
+    },
+    {
+      "x": "J1",
+      "o": "H6",
+      "by": "ggosztolya"
     }
   ],
   "result": null,
@@ -56,6 +61,10 @@
     {
       "issue": 6,
       "reply": "You played E6 and Amőbot answered with I2."
+    },
+    {
+      "issue": 7,
+      "reply": "You played J1 and Amőbot answered with H6."
     }
   ]
 }
