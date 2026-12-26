@@ -16,6 +16,10 @@
     {
       "issue": 1,
       "reply": "You played G6 and Amőbot answered with H5."
+    },
+    {
+      "issue": 2,
+      "reply": "G6 is already taken. Someone may have been faster: reload the page to see the current board."
     }
   ]
 }
