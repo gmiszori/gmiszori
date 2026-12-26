@@ -14,6 +14,11 @@
       "x": "G5",
       "o": "G4",
       "by": "gmiszori"
+    },
+    {
+      "x": "I6",
+      "o": "H3",
+      "by": "gmiszori"
     }
   ],
   "result": null,
@@ -38,6 +43,10 @@
     {
       "issue": 4,
       "reply": "You played G5 and Amőbot answered with G4."
+    },
+    {
+      "issue": 5,
+      "reply": "You played I6 and Amőbot answered with H3."
     }
   ]
 }
