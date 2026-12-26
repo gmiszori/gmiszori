@@ -31,7 +31,7 @@ I like building and self-hosting things for fun. Most of what I build runs live 
 
 I use AI to write code faster. Understanding the problem, checking the result and shipping something safe is still on me.
 
-### Beat Amőbot
+**Beat Amőbot**
 
 <!-- amoba:text -->
 
