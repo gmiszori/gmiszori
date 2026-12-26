@@ -1,10 +1,21 @@
 {
-  "moves": [],
+  "moves": [
+    {
+      "x": "G6",
+      "o": "H5",
+      "by": "gmiszori"
+    }
+  ],
   "result": null,
   "score": {
     "visitors": 0,
     "amobot": 0,
     "draws": 0
   },
-  "answered": []
+  "answered": [
+    {
+      "issue": 1,
+      "reply": "You played G6 and Amőbot answered with H5."
+    }
+  ]
 }
