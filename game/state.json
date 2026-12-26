@@ -4,6 +4,11 @@
       "x": "G6",
       "o": "H5",
       "by": "gmiszori"
+    },
+    {
+      "x": "H7",
+      "o": "F5",
+      "by": "gmiszori"
     }
   ],
   "result": null,
@@ -20,6 +25,10 @@
     {
       "issue": 2,
       "reply": "G6 is already taken. Someone may have been faster: reload the page to see the current board."
+    },
+    {
+      "issue": 3,
+      "reply": "You played H7 and Amőbot answered with F5."
     }
   ]
 }
