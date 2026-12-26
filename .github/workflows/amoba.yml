@@ -1,0 +1,33 @@
+name: amőba
+
+on:
+  issues:
+    types: [opened]
+
+# One run at a time, so two moves can't overwrite each other.
+concurrency:
+  group: amoba
+
+permissions:
+  contents: write # save the board
+  issues: write # reply and close
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'amőba:')
+    # A container instead of a full virtual machine: made for small jobs like this.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      # Pinned by commit, so a moved tag can't change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The newest board, also when this run had to wait for another one.
+          ref: ${{ github.event.repository.default_branch }}
+          # Only what the script needs; the banner and board images stay behind.
+          filter: blob:none
+          sparse-checkout: game
+      # The issue text is never used in a shell command; the script reads it from GitHub.
+      - run: node game/play.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
